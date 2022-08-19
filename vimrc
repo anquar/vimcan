@@ -55,7 +55,7 @@ endif
 
 call plug#begin(data_dir . '/plugged')
 
-Plug 'catppuccin/vim', { 'as': 'catppuccin' }
+Plug 'catppuccin/vim', { 'as': 'catppuccin.vim' }
 Plug 'itchyny/lightline.vim'
 
 call plug#end()
