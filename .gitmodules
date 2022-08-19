@@ -7,3 +7,6 @@
 [submodule "plugged/gitgutter.vim"]
 	path = plugged/gitgutter.vim
 	url = https://github.com/airblade/vim-gitgutter.git
+[submodule "plugged/git-blame.vim"]
+	path = plugged/git-blame.vim
+	url = https://github.com/zivyangll/git-blame.vim.git
