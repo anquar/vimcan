@@ -1,0 +1,43 @@
+set nocompatible          " 不与 Vi 兼容
+
+"""""""""""""""
+" 基本配置
+"""""""""""""""
+filetype indent on        " 开启文件类型检查,并载入与该类型对应的缩进规则
+syntax on                 " 打开语法高亮,自动识别代码,使用多种颜色显示
+set t_Co=256              " 启用256色
+set encoding=utf-8        " 编码
+set showmode              " 在底部显示当前模式
+set showcmd               " 命令模式下,在底部显示当前键入的指令
+set mouse=a               " 支持使用鼠标
+set expandtab             " 自动将 Tab 转为空格
+set tabstop=2             " 按下 Tab 键时显示的空格数
+set shiftwidth=2          " 在文本上按下>>（增加一级缩进）、<<（取消一级缩进）或者==（取消全部缩进）时，每一级的字符数
+set softtabstop=2         " Tab 转为多少个空格
+set backspace=2           " 回退多少个空格
+set history=1000          " 历史记录条数
+set autoread              " 当文件被改动时自动载入
+set nobackup              " 从不备份
+set noswapfile            " 禁止生成临时文件
+set ignorecase            " 搜索忽略大小写
+set smartindent           " 为 C 程序提供自动缩进
+
+""""""""""""""
+" 外观配置
+""""""""""""""
+set number                " 显示行号
+set relativenumber        " 显示光标所在的当前行的行号，其他行都为相对于该行的相对行号
+set cursorline            " 光标所在的当前行高亮
+set textwidth=80          " 设置行宽，即一行显示多少个字符
+set nowrap                " 自动折行，即太长的行分成几行显示
+set linebreak             " 只有遇到指定的符号（比如空格、连词号和其他标点符号），才发生折行。也就是说，不会在单词内部折行
+set wrapmargin=2          " 指定折行处与编辑窗口的右边缘之间空出的字符数
+set scrolloff=8           " 垂直滚动时，光标距离顶部/底部的位置（单位：行）
+set sidescrolloff=15      " 水平滚动时，光标距离行首或行尾的位置（单位：字符）。该配置在不折行时比较有用
+set laststatus=2          " 是否显示状态栏。0 表示不显示，1 表示只在多窗口时显示，2 表示显示
+set cmdheight=2           " 命令行高度
+set ruler                 " 在状态栏显示光标的当前位置（位于哪一行哪一列）
+set hlsearch              " 搜索高亮
+set langmenu=zh_CN.UTF-8  " 设置中文菜单语言
+set helplang=cn           " 设置中文帮助信息
+set showmatch             " 高亮显示匹配的括号
