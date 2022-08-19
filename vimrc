@@ -67,3 +67,8 @@ set termguicolors
 colorscheme catppuccin_mocha
 let g:lightline = {'colorscheme': 'catppuccin_mocha'}
 
+""""""""""""""
+" 快捷键配置
+""""""""""""""
+let mapleader=" "       " 将空格作为前缀键
+
