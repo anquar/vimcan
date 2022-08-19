@@ -62,15 +62,24 @@ Plug 'zivyangll/git-blame.vim'
 Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
 Plug 'Xuyuanp/nerdtree-git-plugin', { 'as': 'nerdtree-git.vim' }
 Plug 'ryanoasis/vim-devicons', { 'as': 'nerdtree-devicons.vim' }
+Plug 'preservim/nerdcommenter', { 'as': 'nerdcommenter.vim' }
 
 call plug#end()
 
 """"""""""""""
 " 插件配置
 """"""""""""""
+" NerdTree git插件的配置
 let g:NERDTreeGitStatusUseNerdFonts = 1
 let g:NERDTreeGitStatusShowIgnored = 1
 let g:NERDTreeGitStatusShowClean = 1
+
+" NerdCommenter的配置
+let g:NERDCreateDefaultMappings = 1
+let g:NERDSpaceDelims = 1
+let g:NERDCompactSexyComs = 1
+let g:NERDCommentEmptyLines = 1
+let g:NERDTrimTrailingWhitespace = 1
 
 """"""""""""""
 " 主题配置

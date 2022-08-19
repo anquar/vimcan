@@ -19,3 +19,6 @@
 [submodule "plugged/nerdtree-devicons.vim"]
 	path = plugged/nerdtree-devicons.vim
 	url = https://github.com/ryanoasis/vim-devicons.git
+[submodule "plugged/nerdcommenter.vim"]
+	path = plugged/nerdcommenter.vim
+	url = https://github.com/preservim/nerdcommenter.git
