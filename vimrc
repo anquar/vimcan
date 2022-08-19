@@ -19,6 +19,7 @@ set history=1000          " 历史记录条数
 set autoread              " 当文件被改动时自动载入
 set nobackup              " 从不备份
 set noswapfile            " 禁止生成临时文件
+set incsearch             " 增量搜索
 set ignorecase            " 搜索忽略大小写
 set smartindent           " 为 C 程序提供自动缩进
 
