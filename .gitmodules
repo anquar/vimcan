@@ -4,3 +4,6 @@
 [submodule "plugged/lightline.vim"]
 	path = plugged/lightline.vim
 	url = https://github.com/itchyny/lightline.vim.git
+[submodule "plugged/gitgutter.vim"]
+	path = plugged/gitgutter.vim
+	url = https://github.com/airblade/vim-gitgutter.git

@@ -57,6 +57,7 @@ call plug#begin(data_dir . '/plugged')
 
 Plug 'catppuccin/vim', { 'as': 'catppuccin.vim' }
 Plug 'itchyny/lightline.vim'
+Plug 'airblade/vim-gitgutter', {'as': 'gitgutter.vim'}
 
 call plug#end()
 
