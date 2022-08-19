@@ -60,8 +60,17 @@ Plug 'itchyny/lightline.vim'
 Plug 'airblade/vim-gitgutter', { 'as': 'gitgutter.vim' }
 Plug 'zivyangll/git-blame.vim'
 Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
+Plug 'Xuyuanp/nerdtree-git-plugin', { 'as': 'nerdtree-git.vim' }
+Plug 'ryanoasis/vim-devicons', { 'as': 'nerdtree-devicons.vim' }
 
 call plug#end()
+
+""""""""""""""
+" 插件配置
+""""""""""""""
+let g:NERDTreeGitStatusUseNerdFonts = 1
+let g:NERDTreeGitStatusShowIgnored = 1
+let g:NERDTreeGitStatusShowClean = 1
 
 """"""""""""""
 " 主题配置
