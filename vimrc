@@ -7,7 +7,7 @@ filetype indent on        " 开启文件类型检查,并载入与该类型对应
 syntax on                 " 打开语法高亮,自动识别代码,使用多种颜色显示
 set t_Co=256              " 启用256色
 set encoding=utf-8        " 编码
-set showmode              " 在底部显示当前模式
+set noshowmode            " 在底部不显示当前模式，由 lightline 插件显示
 set showcmd               " 命令模式下,在底部显示当前键入的指令
 set mouse=a               " 支持使用鼠标
 set expandtab             " 自动将 Tab 转为空格
@@ -41,3 +41,28 @@ set hlsearch              " 搜索高亮
 set langmenu=zh_CN.UTF-8  " 设置中文菜单语言
 set helplang=cn           " 设置中文帮助信息
 set showmatch             " 高亮显示匹配的括号
+
+""""""""""""""
+" 插件
+""""""""""""""
+" 自动安装插件管理工具
+let data_dir = '~/.vim'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin(data_dir . '/plugged')
+
+Plug 'catppuccin/vim', { 'as': 'catppuccin' }
+Plug 'itchyny/lightline.vim'
+
+call plug#end()
+
+""""""""""""""
+" 主题配置
+""""""""""""""
+set termguicolors
+colorscheme catppuccin_mocha
+let g:lightline = {'colorscheme': 'catppuccin_mocha'}
+
