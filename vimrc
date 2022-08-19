@@ -57,8 +57,9 @@ call plug#begin(data_dir . '/plugged')
 
 Plug 'catppuccin/vim', { 'as': 'catppuccin.vim' }
 Plug 'itchyny/lightline.vim'
-Plug 'airblade/vim-gitgutter', {'as': 'gitgutter.vim'}
+Plug 'airblade/vim-gitgutter', { 'as': 'gitgutter.vim' }
 Plug 'zivyangll/git-blame.vim'
+Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
 
 call plug#end()
 
@@ -75,4 +76,8 @@ let g:lightline = {'colorscheme': 'catppuccin_mocha'}
 let mapleader=" "       " 将空格作为前缀键
 inoremap jk <ESC>       " 设置jk为ESC
 nnoremap <Leader>s :<C-u>call gitblame#echo()<CR>
+nnoremap <leader>n :NERDTreeFocus<CR>
+nnoremap <C-n> :NERDTree<CR>
+nnoremap <leader>e :NERDTreeToggle<CR>
+nnoremap <C-f> :NERDTreeFind<CR>
 

@@ -10,3 +10,6 @@
 [submodule "plugged/git-blame.vim"]
 	path = plugged/git-blame.vim
 	url = https://github.com/zivyangll/git-blame.vim.git
+[submodule "plugged/nerdtree.vim"]
+	path = plugged/nerdtree.vim
+	url = https://github.com/preservim/nerdtree.git
