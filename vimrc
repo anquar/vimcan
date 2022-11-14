@@ -55,13 +55,21 @@ endif
 
 call plug#begin(data_dir . '/plugged')
 
+" 主题插件
 Plug 'catppuccin/vim', { 'as': 'catppuccin.vim' }
+" 状态栏插件
 Plug 'itchyny/lightline.vim'
+" 左侧标志栏显示当前行的状态
 Plug 'airblade/vim-gitgutter', { 'as': 'gitgutter.vim' }
+" Git每一行的最近更新记录
 Plug 'zivyangll/git-blame.vim'
+" 文件浏览系统
 Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
+" 文件浏览系统中的git状态插件
 Plug 'Xuyuanp/nerdtree-git-plugin', { 'as': 'nerdtree-git.vim' }
+" 文件浏览系统中的图标
 Plug 'ryanoasis/vim-devicons', { 'as': 'nerdtree-devicons.vim' }
+" 快捷注释插件
 Plug 'preservim/nerdcommenter', { 'as': 'nerdcommenter.vim' }
 
 call plug#end()
