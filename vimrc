@@ -69,8 +69,10 @@ Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
 Plug 'Xuyuanp/nerdtree-git-plugin', { 'as': 'nerdtree-git.vim' }
 " 文件浏览系统中的图标
 Plug 'ryanoasis/vim-devicons', { 'as': 'nerdtree-devicons.vim' }
-" 快捷注释插件
+" 快捷注释
 Plug 'preservim/nerdcommenter', { 'as': 'nerdcommenter.vim' }
+" 快速移动
+Plug 'easymotion/vim-easymotion', { 'as': 'easymotion' }
 
 call plug#end()
 
@@ -89,6 +91,10 @@ let g:NERDCompactSexyComs = 1
 let g:NERDCommentEmptyLines = 1
 let g:NERDTrimTrailingWhitespace = 1
 
+" Easymotion的配置
+let g:EasyMotion_do_mapping = 0 " 禁用默认映射
+let g:EasyMotion_smartcase = 1 " 打开不区分大小写的特性
+
 """"""""""""""
 " 主题配置
 """"""""""""""
@@ -101,9 +107,12 @@ let g:lightline = {'colorscheme': 'catppuccin_mocha'}
 """"""""""""""
 let mapleader=" "       " 将空格作为前缀键
 inoremap jk <ESC>       " 设置jk为ESC
-nnoremap <Leader>s :<C-u>call gitblame#echo()<CR>
+nnoremap <Leader>g :<C-u>call gitblame#echo()<CR>
 nnoremap <leader>n :NERDTreeFocus<CR>
 nnoremap <C-n> :NERDTree<CR>
 nnoremap <leader>e :NERDTreeToggle<CR>
 nnoremap <C-f> :NERDTreeFind<CR>
+nmap <Leader>s <Plug>(easymotion-overwin-f2) " 设置easymotion用2个字符来搜索
+map <Leader>j <Plug>(easymotion-j)
+map <Leader>k <Plug>(easymotion-k)
 
