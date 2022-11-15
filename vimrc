@@ -105,14 +105,28 @@ let g:lightline = {'colorscheme': 'catppuccin_mocha'}
 """"""""""""""
 " 快捷键配置
 """"""""""""""
-let mapleader=" "       " 将空格作为前缀键
-inoremap jk <ESC>       " 设置jk为ESC
-nnoremap <Leader>g :<C-u>call gitblame#echo()<CR>
+" 将空格作为前缀键
+let mapleader=" "
+" jk = [插入模式]ESC
+inoremap jk <ESC>
+" leader+g = [普通模式]显示当前行的git责任
+nnoremap <leader>g :<C-u>call gitblame#echo()<CR>
 nnoremap <leader>n :NERDTreeFocus<CR>
 nnoremap <C-n> :NERDTree<CR>
 nnoremap <leader>e :NERDTreeToggle<CR>
 nnoremap <C-f> :NERDTreeFind<CR>
-nmap <Leader>s <Plug>(easymotion-overwin-f2) " 设置easymotion用2个字符来搜索
-map <Leader>j <Plug>(easymotion-j)
-map <Leader>k <Plug>(easymotion-k)
+" leader+s = [普通模式]设置easymotion用2个字符来搜索
+nnoremap <leader>s <Plug>(easymotion-overwin-f2) 
+" leader+j = [普通，可视及操作符等待模式]快速向下移动
+map <leader>j <Plug>(easymotion-j)
+" leader+j = [普通，可视及操作符等待模式]快速向上移动
+map <leader>k <Plug>(easymotion-k)
+" Ctrl+j = [插入模式]在当前行的位置快速插入下一行
+inoremap <C-j> <C-o>o
+" Ctrl+k = [插入模式]在当前行的位置快速插入上一行
+inoremap <C-k> <C-o>O
+" Ctrl+l = [插入模式]快速跳转到当前行的末尾
+inoremap <C-l> <C-o>A
+" Ctrl+h = [插入模式]快速跳转到当前行的开头
+inoremap <C-h> <C-o>I
 
