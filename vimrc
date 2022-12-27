@@ -72,7 +72,7 @@ Plug 'ryanoasis/vim-devicons', { 'as': 'nerdtree-devicons.vim' }
 " 快捷注释
 Plug 'preservim/nerdcommenter', { 'as': 'nerdcommenter.vim' }
 " 快速移动
-Plug 'easymotion/vim-easymotion', { 'as': 'easymotion' }
+Plug 'easymotion/vim-easymotion', { 'as': 'easymotion.vim' }
 
 call plug#end()
 
