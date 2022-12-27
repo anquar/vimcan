@@ -116,7 +116,7 @@ nnoremap <C-n> :NERDTree<CR>
 nnoremap <leader>e :NERDTreeToggle<CR>
 nnoremap <C-f> :NERDTreeFind<CR>
 " leader+s = [普通模式]设置easymotion用2个字符来搜索
-nnoremap <leader>s <Plug>(easymotion-overwin-f2) 
+nnoremap <leader>s <Plug>(easymotion-overwin-f2)
 " leader+j = [普通，可视及操作符等待模式]快速向下移动
 nnoremap <leader>j <Plug>(easymotion-j)
 " leader+j = [普通，可视及操作符等待模式]快速向上移动
