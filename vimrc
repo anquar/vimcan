@@ -11,9 +11,9 @@ set noshowmode            " 在底部不显示当前模式，由 lightline 插�
 set showcmd               " 命令模式下,在底部显示当前键入的指令
 set mouse=a               " 支持使用鼠标
 set expandtab             " 自动将 Tab 转为空格
-set tabstop=2             " 按下 Tab 键时显示的空格数
-set shiftwidth=2          " 在文本上按下>>（增加一级缩进）、<<（取消一级缩进）或者==（取消全部缩进）时，每一级的字符数
-set softtabstop=2         " Tab 转为多少个空格
+set tabstop=4             " 按下 Tab 键时显示的空格数
+set shiftwidth=4          " 在文本上按下>>（增加一级缩进）、<<（取消一级缩进）或者==（取消全部缩进）时，每一级的字符数
+set softtabstop=4         " Tab 转为多少个空格
 set backspace=2           " 回退多少个空格
 set history=1000          " 历史记录条数
 set autoread              " 当文件被改动时自动载入
@@ -33,7 +33,7 @@ set textwidth=80          " 设置行宽，即一行显示多少个字符
 set nowrap                " 自动折行，即太长的行分成几行显示
 set linebreak             " 只有遇到指定的符号（比如空格、连词号和其他标点符号），才发生折行。也就是说，不会在单词内部折行
 set wrapmargin=2          " 指定折行处与编辑窗口的右边缘之间空出的字符数
-set scrolloff=8           " 垂直滚动时，光标距离顶部/底部的位置（单位：行）
+set scrolloff=5           " 垂直滚动时，光标距离顶部/底部的位置（单位：行）
 set sidescrolloff=15      " 水平滚动时，光标距离行首或行尾的位置（单位：字符）。该配置在不折行时比较有用
 set laststatus=2          " 是否显示状态栏。0 表示不显示，1 表示只在多窗口时显示，2 表示显示
 set cmdheight=2           " 命令行高度
@@ -49,8 +49,8 @@ set showmatch             " 高亮显示匹配的括号
 " 自动安装插件管理工具
 let data_dir = '~/.vim'
 if empty(glob(data_dir . '/autoload/plug.vim'))
-  silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+    silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
 call plug#begin(data_dir . '/plugged')
