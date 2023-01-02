@@ -116,11 +116,17 @@ nnoremap <C-n> :NERDTree<CR>
 nnoremap <leader>e :NERDTreeToggle<CR>
 nnoremap <C-f> :NERDTreeFind<CR>
 " leader+s = [普通模式]设置easymotion用2个字符来搜索
-nnoremap <leader>s <Plug>(easymotion-overwin-f2)
+nmap <leader>s <Plug>(easymotion-overwin-f2)
 " leader+j = [普通，可视及操作符等待模式]快速向下移动
-nnoremap <leader>j <Plug>(easymotion-j)
+nmap <leader>j <Plug>(easymotion-j)
 " leader+j = [普通，可视及操作符等待模式]快速向上移动
-nnoremap <leader>k <Plug>(easymotion-k)
+nmap <leader>k <Plug>(easymotion-k)
+" leader+f = 查找字符
+map  <leader>f <Plug>(easymotion-bd-f)
+nmap <leader>f <Plug>(easymotion-overwin-f)
+" leader+w = 移动到单词
+map  <Leader>w <Plug>(easymotion-bd-w)
+nmap <Leader>w <Plug>(easymotion-overwin-w)
 " Ctrl+j = [插入模式]在当前行的位置快速插入下一行
 inoremap <C-j> <C-o>o
 " Ctrl+k = [插入模式]在当前行的位置快速插入上一行
