@@ -30,8 +30,6 @@ set number                " 显示行号
 set relativenumber        " 显示光标所在的当前行的行号，其他行都为相对于该行的相对行号
 set cursorline            " 光标所在的当前行高亮
 set textwidth=80          " 设置行宽，即一行显示多少个字符
-set nowrap                " 自动折行，即太长的行分成几行显示
-set linebreak             " 只有遇到指定的符号（比如空格、连词号和其他标点符号），才发生折行。也就是说，不会在单词内部折行
 set wrapmargin=2          " 指定折行处与编辑窗口的右边缘之间空出的字符数
 set scrolloff=5           " 垂直滚动时，光标距离顶部/底部的位置（单位：行）
 set sidescrolloff=15      " 水平滚动时，光标距离行首或行尾的位置（单位：字符）。该配置在不折行时比较有用
@@ -58,7 +56,7 @@ call plug#begin(data_dir . '/plugged')
 " 主题插件
 Plug 'catppuccin/vim', { 'as': 'catppuccin.vim' }
 " 状态栏插件
-Plug 'itchyny/lightline.vim'
+Plug 'itchyny/lightline.vim', { 'as': 'lightline.vim' }
 " 左侧标志栏显示当前行的状态
 Plug 'airblade/vim-gitgutter', { 'as': 'gitgutter.vim' }
 " Git每一行的最近更新记录
@@ -98,7 +96,11 @@ let g:EasyMotion_smartcase = 1 " 打开不区分大小写的特性
 """"""""""""""
 " 主题配置
 """"""""""""""
-set termguicolors
+if exists('+termguicolors')
+    let &t_8f="<Esc>[38;2;%lu;%lu;%lum"
+    let &t_8b="<Esc>[48;2;%lu;%lu;%lum"
+    set termguicolors
+endif
 colorscheme catppuccin_mocha
 let g:lightline = {'colorscheme': 'catppuccin_mocha'}
 
