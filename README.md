@@ -8,13 +8,13 @@
 #### 使用说明
 
 ```bash
-git clone --recurse-submodules git@gitee.com:wuaq/vimcan.git ~/.vim
+git clone --depth=1 --recurse-submodules git@gitee.com:wuaq/vimcan.git ~/.vim_runtime
 ```
 or
 ```bash
-git clone --recurse-submodules https://gitee.com/wuaq/vimcan.git ~/.vim
+git clone --depth=1 --recurse-submodules https://gitee.com/wuaq/vimcan.git ~/.vim_runtime
 ```
 then
 ```bash
-ln -s ~/.vim/vimrc ~/.vimrc
+sh ~/.vim_runtime/install.sh
 ```

@@ -25,3 +25,69 @@
 [submodule "plugged/easymotion.vim"]
 	path = plugged/easymotion.vim
 	url = https://github.com/easymotion/vim-easymotion.git
+[submodule "plugged/ack.vim"]
+	path = plugged/ack.vim
+	url = https://github.com/mileszs/ack.vim.git
+[submodule "plugged/ale.vim"]
+	path = plugged/ale.vim
+	url = https://github.com/dense-analysis/ale.git
+[submodule "plugged/bufexplorer.vim"]
+	path = plugged/bufexplorer.vim
+	url = https://github.com/vim-scripts/bufexplorer.zip.git
+[submodule "plugged/commentary.vim"]
+	path = plugged/commentary.vim
+	url = https://github.com/tpope/vim-commentary.git
+[submodule "plugged/ctrlp.vim"]
+	path = plugged/ctrlp.vim
+	url = https://github.com/ctrlpvim/ctrlp.vim.git
+[submodule "plugged/editorconfig.vim"]
+	path = plugged/editorconfig.vim
+	url = https://github.com/editorconfig/editorconfig-vim.git
+[submodule "plugged/expand-region.vim"]
+	path = plugged/expand-region.vim
+	url = https://github.com/terryma/vim-expand-region.git
+[submodule "plugged/fugitive.vim"]
+	path = plugged/fugitive.vim
+	url = https://github.com/tpope/vim-fugitive.git
+[submodule "plugged/gist.vim"]
+	path = plugged/gist.vim
+	url = https://github.com/mattn/vim-gist.git
+[submodule "plugged/goyo.vim"]
+	path = plugged/goyo.vim
+	url = https://github.com/junegunn/goyo.vim.git
+[submodule "plugged/indent-guides.vim"]
+	path = plugged/indent-guides.vim
+	url = https://github.com/nathanaelkane/vim-indent-guides.git
+[submodule "plugged/indent-object.vim"]
+	path = plugged/indent-object.vim
+	url = https://github.com/michaeljsmith/vim-indent-object.git
+[submodule "plugged/markdown.vim"]
+	path = plugged/markdown.vim
+	url = https://github.com/preservim/vim-markdown.git
+[submodule "plugged/open-file-under-cursor.vim"]
+	path = plugged/open-file-under-cursor.vim
+	url = https://github.com/amix/open_file_under_cursor.vim.git
+[submodule "plugged/snipmate.vim"]
+	path = plugged/snipmate.vim
+	url = https://github.com/garbas/vim-snipmate.git
+[submodule "plugged/systemverilog.vim"]
+	path = plugged/systemverilog.vim
+	url = https://github.com/vhda/verilog_systemverilog.vim.git
+[submodule "plugged/tabular.vim"]
+	path = plugged/tabular.vim
+	url = https://github.com/godlygeek/tabular.git
+[submodule "plugged/tlib.vim"]
+	path = plugged/tlib.vim
+	url = https://github.com/tomtom/tlib_vim.git
+[submodule "plugged/vim-addon-mw-utils.vim"]
+	path = plugged/vim-addon-mw-utils.vim
+	url = https://github.com/MarcWeber/vim-addon-mw-utils.git
+[submodule "plugged/visual-multi.vim"]
+	path = plugged/visual-multi.vim
+	url = https://github.com/mg979/vim-visual-multi.git
+[submodule "plugged/yankstack.vim"]
+	path = plugged/yankstack.vim
+	url = https://github.com/maxbrunsfeld/vim-yankstack.git
+[submodule "plugged/zenroom2.vim"]
+	path = plugged/zenroom2.vim
+	url = https://github.com/amix/vim-zenroom2.git
