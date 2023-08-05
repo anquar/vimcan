@@ -1,8 +1,7 @@
-set nocompatible          " 不与 Vi 兼容
-
 """""""""""""""
 " 基本配置
 """""""""""""""
+filetype plugin on        " 开启文件类型插件
 filetype indent on        " 开启文件类型检查,并载入与该类型对应的缩进规则
 syntax on                 " 打开语法高亮,自动识别代码,使用多种颜色显示
 set t_Co=256              " 启用256色
@@ -15,7 +14,7 @@ set tabstop=4             " 按下 Tab 键时显示的空格数
 set shiftwidth=4          " 在文本上按下>>（增加一级缩进）、<<（取消一级缩进）或者==（取消全部缩进）时，每一级的字符数
 set softtabstop=4         " Tab 转为多少个空格
 set backspace=2           " 回退多少个空格
-set history=1000          " 历史记录条数
+set history=500           " 历史记录条数
 set autoread              " 当文件被改动时自动载入
 set nobackup              " 从不备份
 set noswapfile            " 禁止生成临时文件
