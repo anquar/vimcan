@@ -18,4 +18,4 @@ try
 catch
 endtry' > ~/.vimrc
 
-echo "VIM配置成功! :-)"
+echo "Installed the Ultimate Vim configuration successfully! Enjoy :-)"
