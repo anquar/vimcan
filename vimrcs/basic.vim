@@ -269,6 +269,9 @@ set statusline=\ %{HasPaste()}%F%m%r%h\ %w\ \ CWD:\ %r%{getcwd()}%h\ \ \ Line:\ 
 " 将 0 重新映射到第一个非空白字符
 map 0 ^
 
+" 将 jk 映射为 ESC
+inoremap jk <ESC>
+
 " 使用 ALT+[jk] 或 (在 Mac 上使用) Command+[jk] 移动文本行
 nmap <M-j> mz:m+<cr>`z
 nmap <M-k> mz:m-2<cr>`z
