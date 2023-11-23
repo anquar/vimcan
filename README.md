@@ -2,25 +2,22 @@
 
 #### 介绍
 
-我的vim配置
+最基本vim配置
 
 
-#### 使用说明
+#### 安装
 
 ```bash
-git clone --depth=1 --recurse-submodules git@gitee.com:wuaq/vimcan.git ~/.vim_runtime
+git clone -b basic git@gitee.com:wuaq/vimcan.git ~/.vim_runtime
 ```
 or
 ```bash
-git clone --depth=1 --recurse-submodules https://gitee.com/wuaq/vimcan.git ~/.vim_runtime
+git clone -b basic https://gitee.com/wuaq/vimcan.git ~/.vim_runtime
 ```
 then
 
-安装 Basic 版：
+安装：
 ```bash
-sh ~/.vim_runtime/install_basic.sh
+sh ~/.vim_runtime/install.sh
 ```
-安装 Awesome 版：
-```bash
-sh ~/.vim_runtime/install_awesome.sh
-```
+

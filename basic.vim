@@ -33,7 +33,7 @@ set autoread
 au FocusGained,BufEnter * checktime
 
 " 设置 leader 键
-let mapleader = ","
+let mapleader = ' '
 
 " 快速保存
 nmap <leader>w :w!<cr>
@@ -47,7 +47,7 @@ command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
 " => VIM 用户界面
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " 屏幕滚动时在光标上下方保留 n 行预览代码
-set so=7
+set so=3
 
 " 显示行号
 set number
@@ -55,10 +55,10 @@ set number
 set relativenumber
 
 " 避免中文 Windows 操作系统出现乱码
-let $LANG='en'
-set langmenu=en
-source $VIMRUNTIME/delmenu.vim
-source $VIMRUNTIME/menu.vim
+" let $LANG='en'
+" set langmenu=en
+" source $VIMRUNTIME/delmenu.vim
+" source $VIMRUNTIME/menu.vim
 
 " 打开 Wild 菜单
 set wildmenu
@@ -120,7 +120,8 @@ if has("gui_macvim")
 endif
 
 " 向左侧添加一点额外的边距
-set foldcolumn=1
+" set foldcolumn=1
+set foldcolumn=0
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -132,18 +133,11 @@ syntax enable
 " 自动设置正则表达式引擎
 set regexpengine=0
 
-" 在 Gnome 终端中启用 256 色调色板
-if $COLORTERM == 'gnome-terminal'
-    set t_Co=256
-endif
-
+" 在终端中启用 256 色调色板
 if exists('+termguicolors')
+    set t_Co=256
     set termguicolors
 endif
-try
-    colorscheme catppuccin_mocha
-catch
-endtry
 
 " 在 GUI 模式下运行时设置额外选项
 if has("gui_running")
@@ -202,10 +196,6 @@ vnoremap <silent> # :<C-u>call VisualSelection('', '')<CR>?<C-R>=@/<CR><CR>
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => 移动，选项卡，窗口和缓冲区
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 空格向上搜索，Ctrl+空格向下搜索
-map <space> /
-map <C-space> ?
-
 " 按下 <leader>+Enter 时禁用突出显示
 map <silent> <leader><cr> :noh<cr>
 
