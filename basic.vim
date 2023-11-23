@@ -219,7 +219,7 @@ map <leader>tn :tabnew<cr>
 map <leader>to :tabonly<cr>
 map <leader>tc :tabclose<cr>
 map <leader>tm :tabmove
-map <leader>t<leader> :tabnext<cr>
+map <leader>tt :tabnext<cr>
 
 " 让 'tl' 在此选项卡和上次访问的选项卡之间切换
 let g:lasttab = 1
