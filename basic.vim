@@ -262,18 +262,11 @@ map 0 ^
 " 将 jk 映射为 ESC
 inoremap jk <ESC>
 
-" 使用 ALT+[jk] 或 (在 Mac 上使用) Command+[jk] 移动文本行
-nmap <M-j> mz:m+<cr>`z
-nmap <M-k> mz:m-2<cr>`z
-vmap <M-j> :m'>+<cr>`<my`>mzgv`yo`z
-vmap <M-k> :m'<-2<cr>`>my`<mzgv`yo`z
-
-if has("mac") || has("macunix")
-  nmap <D-j> <M-j>
-  nmap <D-k> <M-k>
-  vmap <D-j> <M-j>
-  vmap <D-k> <M-k>
-endif
+" 使用 Shift+[jk] 移动文本行
+nmap <S-j> mz:m+<cr>`z
+nmap <S-k> mz:m-2<cr>`z
+vmap <S-j> :m'>+<cr>`<my`>mzgv`yo`z
+vmap <S-k> :m'<-2<cr>`>my`<mzgv`yo`z
 
 " 保存时删除尾随空白，对于某些文件类型很有用
 fun! CleanExtraSpaces()
