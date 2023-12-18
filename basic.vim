@@ -147,8 +147,10 @@ if has("gui_running")
     set guitablabel=%M\ %t
 endif
 
-" 设置 utf8 为标准编码，en_US 为标准语言
-set encoding=utf8
+" 设置 utf-8 为标准编码
+set termencoding=utf-8
+set encoding=utf-8
+set fileencodings=utf-8,ucs-bom,gbk,cp936,gb2312,gb18030
 
 " 使用 Unix 作为标准文件类型
 set ffs=unix,dos,mac
