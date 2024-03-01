@@ -8,11 +8,11 @@
 #### 安装
 
 ```bash
-git clone -b basic git@gitee.com:wuaq/vimcan.git ~/.vim_runtime
+git clone git@gitee.com:wuaq/vimcan.git ~/.vim_runtime
 ```
 or
 ```bash
-git clone -b basic https://gitee.com/wuaq/vimcan.git ~/.vim_runtime
+git clone https://gitee.com/wuaq/vimcan.git ~/.vim_runtime
 ```
 then
 
@@ -23,7 +23,6 @@ sh ~/.vim_runtime/install.sh
 
 #### 快捷键
 - `jk` = ESC
-- `<leader> + w` = 快速保存
 - `<leader> + enter` = 禁用突出显示
 - `Ctrl + j` = 光标移动到下方窗口
 - `Ctrl + k` = 光标移动到上方窗口
@@ -43,15 +42,18 @@ sh ~/.vim_runtime/install.sh
 - `<leader> + tl` = 切换到上一次访问的选项卡
 - `<leader> + te` = 使用当前缓冲区的路径打开一个新选项卡
 - `<leader> + cd` = 将CWD切换到打开缓冲区的目录
-- `<leader> + ss` = 开启或关闭拼写检查
-- `<leader> + sn` = 跳转到下一个拼写错误的单词
-- `<leader> + sp` = 跳转到上一个拼写错误的单词
-- `<leader> + sa` = 将当前单词标记为正确的拼写
-- `<leader> + s?` = 显示当前单词的拼写建议 
 - `<leader> + m` = 删除 Windows ^M - 当编码混乱时
 - `<leader> + q` = 快速打开缓冲区
 - `<leader> + x` = 快速打开markdown缓冲区
 - `<leader> + pp` = 打开和关闭粘贴模式
+- `<leader> + g` = 显示当前行的git责任
+- `<leader> + n` = 在NerdTree中打开当前编辑文件
+- `<leader> + e` = NerdTree开关
+- `<leader> + s` = 两个字符搜索
+- `<leader> + j` = 快速向下移动 
+- `<leader> + k` = 快速向上移动
+- `<leader> + f` = 查找字符
+- `<leader> + w` = 移动到单词
 
 #### 增强技能
 - 在命令模式下`:W`可以使用sudo方式保存文件

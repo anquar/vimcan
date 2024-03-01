@@ -3,13 +3,12 @@
 "    -> 通用
 "    -> VIM 用户界面
 "    -> 颜色和字体
+"    -> 插件
 "    -> 文件，备份和撤销
 "    -> 文本，制表符和缩进相关
 "    -> 视觉模式相关
 "    -> 移动，选项卡，窗口和缓冲区
-"    -> 状态行
 "    -> 编辑映射
-"    -> 拼写检查
 "    -> Misc
 "    -> 帮助函数
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -24,6 +23,9 @@ set history=500
 " 设置中文帮助信息
 set helplang=cn
 
+" 启用鼠标
+set mouse=a
+
 " 启用文件类型插件
 filetype plugin on
 filetype indent on
@@ -34,9 +36,6 @@ au FocusGained,BufEnter * checktime
 
 " 设置 leader 键
 let mapleader = ' '
-
-" 快速保存
-nmap <leader>w :w!<cr>
 
 " :W sudo 保存文件
 " (对于处理权限被拒绝的错误很有用)
@@ -157,6 +156,78 @@ set ffs=unix,dos,mac
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" => 插件
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 自动安装插件管理工具
+let data_dir = '~/.vim_runtime'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+    silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin(data_dir . '/plugged')
+" 主题插件
+Plug 'catppuccin/vim', { 'as': 'catppuccin.vim' }
+" 状态栏插件
+Plug 'itchyny/lightline.vim', { 'as': 'lightline.vim' }
+" 左侧标志栏显示当前行的状态
+Plug 'airblade/vim-gitgutter', { 'as': 'gitgutter.vim' }
+" Git每一行的最近更新记录
+Plug 'zivyangll/git-blame.vim'
+" 文件浏览系统
+Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
+" 文件浏览系统中的git状态插件
+Plug 'Xuyuanp/nerdtree-git-plugin', { 'as': 'nerdtree-git.vim' }
+" 文件浏览系统中的图标
+Plug 'ryanoasis/vim-devicons', { 'as': 'nerdtree-devicons.vim' }
+" 快捷注释
+Plug 'preservim/nerdcommenter', { 'as': 'nerdcommenter.vim' }
+" 快速移动
+Plug 'easymotion/vim-easymotion', { 'as': 'easymotion.vim' }
+call plug#end()
+
+" NerdTree git插件的配置
+let g:NERDTreeGitStatusUseNerdFonts = 1
+let g:NERDTreeGitStatusShowIgnored = 1
+let g:NERDTreeGitStatusShowClean = 1
+
+" NerdCommenter的配置
+let g:NERDCreateDefaultMappings = 1
+let g:NERDSpaceDelims = 1
+let g:NERDCompactSexyComs = 1
+let g:NERDCommentEmptyLines = 1
+let g:NERDTrimTrailingWhitespace = 1
+
+" Easymotion的配置
+let g:EasyMotion_do_mapping = 0 " 禁用默认映射
+let g:EasyMotion_smartcase = 1 " 打开不区分大小写的特性
+
+" 主题配置
+colorscheme catppuccin_mocha
+" 始终显示状态行
+set laststatus=2
+" 状态栏设置
+let g:lightline = {'colorscheme': 'catppuccin_mocha'}
+
+" leader+g = [普通模式]显示当前行的git责任
+nnoremap <leader>g :<C-u>call gitblame#echo()<CR>
+nnoremap <leader>n :NERDTreeFind<CR>
+nnoremap <leader>e :NERDTreeToggle<CR>
+" leader+s = [普通模式]设置easymotion用2个字符来搜索
+nmap <leader>s <Plug>(easymotion-overwin-f2)
+" leader+j = [普通，可视及操作符等待模式]快速向下移动
+nmap <leader>j <Plug>(easymotion-j)
+" leader+j = [普通，可视及操作符等待模式]快速向上移动
+nmap <leader>k <Plug>(easymotion-k)
+" leader+f = 查找字符
+map  <leader>f <Plug>(easymotion-bd-f)
+nmap <leader>f <Plug>(easymotion-overwin-f)
+" leader+w = 移动到单词
+map  <Leader>w <Plug>(easymotion-bd-w)
+nmap <Leader>w <Plug>(easymotion-overwin-w)
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => 文件，备份和撤销
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " 关闭备份，因为大多数东西都在 SVN、git 等中...
@@ -245,15 +316,6 @@ endtry
 au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
 
 
-""""""""""""""""""""""""""""""
-" => 状态行
-""""""""""""""""""""""""""""""
-" 始终显示状态行
-set laststatus=2
-
-" 设置状态行格式
-set statusline=\ %{HasPaste()}%F%m%r%h\ %w\ \ CWD:\ %r%{getcwd()}%h\ \ %l:%c\ \ %{\"\".(\"\"?&enc:&fenc).((exists(\"+bomb\")\ &&\ &bomb)?\"+\":\"\").\"\"}
-
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => 编辑映射
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -281,19 +343,6 @@ endfun
 if has("autocmd")
     autocmd BufWritePre *.txt,*.js,*.py,*.wiki,*.sh,*.coffee :call CleanExtraSpaces()
 endif
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => 拼写检查
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 按 <leader>ss 将切换和取消切换拼写检查
-map <leader>ss :setlocal spell!<cr>
-
-" 快捷键
-map <leader>sn ]s
-map <leader>sp [s
-map <leader>sa zg
-map <leader>s? z=
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
