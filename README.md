@@ -8,17 +8,17 @@
 #### 安装
 
 ```bash
-git clone git@gitee.com:wuaq/vimcan.git ~/.vim_runtime
+git clone git@gitee.com:wuaq/vimcan.git ~/.vim
 ```
 or
 ```bash
-git clone https://gitee.com/wuaq/vimcan.git ~/.vim_runtime
+git clone https://gitee.com/wuaq/vimcan.git ~/.vim
 ```
 then
 
 安装：
 ```bash
-sh ~/.vim_runtime/install.sh
+sh ~/.vim/install.sh
 ```
 
 #### 快捷键
