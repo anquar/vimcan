@@ -249,9 +249,9 @@ set smarttab
 set shiftwidth=4
 set tabstop=4
 
-" 500 个字符换行
+" 1000 个字符换行
 set lbr
-set tw=500
+set tw=1000
 
 set ai "Auto indent
 set si "Smart indent
