@@ -176,6 +176,8 @@ Plug 'airblade/vim-gitgutter', { 'as': 'gitgutter.vim' }
 Plug 'zivyangll/git-blame.vim'
 " 文件浏览系统
 Plug 'preservim/nerdtree', { 'as': 'nerdtree.vim' }
+" 懒搜索
+Plug 'junegunn/fzf', { 'as': 'fzf.vim' }
 " 文件浏览系统中的git状态插件
 Plug 'Xuyuanp/nerdtree-git-plugin', { 'as': 'nerdtree-git.vim' }
 " 文件浏览系统中的图标
