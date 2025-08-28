@@ -7,16 +7,21 @@
 
 #### 安装
 
+ssh方式：
+
 ```bash
 git clone git@gitee.com:wuaq/vimcan.git ~/.vim
 ```
-or
+or https方式：
+
 ```bash
 git clone https://gitee.com/wuaq/vimcan.git ~/.vim
 ```
+
 then
 
 安装：
+
 ```bash
 sh ~/.vim/install.sh
 ```
