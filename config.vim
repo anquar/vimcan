@@ -281,10 +281,13 @@ map <C-h> <C-W>h
 map <C-l> <C-W>l
 
 " 关闭当前缓冲区
-map <leader>bd :Bclose<cr>:tabclose<cr>gT
+map <leader>bc :Bclose<cr>:tabclose<cr>gT
 
 " 关闭所有缓冲区
 map <leader>ba :bufdo bd<cr>
+
+" 快速打开缓冲区进行涂鸦
+map <leader>bn :e ~/buffer<cr>
 
 map <leader>l :bnext<cr>
 map <leader>h :bprevious<cr>
@@ -353,14 +356,20 @@ endif
 " 删除 Windows ^M - 当编码混乱时
 noremap <Leader>m mmHmt:%s/<C-V><cr>//ge<cr>'tzt'm
 
-" 快速打开缓冲区进行涂鸦
-map <leader>q :e ~/buffer<cr>
+" 快速关闭所有内容，忽略修改，并退出
+map <leader>q :qa!<cr>
 
 " 快速打开 Markdown 缓冲区进行涂鸦
 map <leader>x :e ~/buffer.md<cr>
 
 " 打开和关闭粘贴模式
-map <leader>pp :setlocal paste!<cr>
+map <leader>p :setlocal paste!<cr>
+
+" 设置显示行号和相对行号
+map <leader>i :set nu relativenumber<cr>
+
+" 取消显示行号和相对行号
+map <leader>o :set nonu norelativenumber<cr>
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
