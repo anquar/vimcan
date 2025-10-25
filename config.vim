@@ -208,8 +208,52 @@ let g:EasyMotion_smartcase = 1 " 打开不区分大小写的特性
 colorscheme catppuccin_mocha
 " 始终显示状态行
 set laststatus=2
+
 " 状态栏设置
-let g:lightline = {'colorscheme': 'catppuccin_mocha'}
+let g:lightline = {
+      \ 'colorscheme': 'catppuccin_mocha',
+      \ 'active': {
+      \   'left': [ [ 'mode', 'paste' ],
+      \             [ 'readonly', 'filename', 'modified' ] ],
+      \   'right': [ [ 'lineinfo' ],
+      \              [ 'percent' ],
+      \              [ 'searchcount', 'fileformat', 'fileencoding', 'filetype' ] ]
+      \ },
+      \ 'component_function': {
+      \   'searchcount': 'LightlineSearchCount'
+      \ },
+      \ }
+
+" 搜索计数函数
+function! LightlineSearchCount() abort
+  if !v:hlsearch
+    return ''
+  endif
+  try
+    let result = searchcount(#{recompute: 1, maxcount: -1})
+    if empty(result) || result.total ==# 0
+      return ''
+    endif
+    if result.incomplete ==# 1
+      return printf(' [?/?]')
+    elseif result.incomplete ==# 2
+      if result.total > result.maxcount && result.current > result.maxcount
+        return printf(' [>%d/>%d]', result.current, result.total)
+      elseif result.total > result.maxcount
+        return printf(' [%d/>%d]', result.current, result.total)
+      endif
+    endif
+    return printf(' [%d/%d]', result.current, result.total)
+  catch
+    return ''
+  endtry
+endfunction
+
+" 搜索后自动更新状态栏
+augroup searchcount_statusline
+  autocmd!
+  autocmd CursorMoved * call lightline#update()
+augroup END
 
 " leader+g = [普通模式]显示当前行的git责任
 nnoremap <leader>g :<C-u>call gitblame#echo()<CR>
